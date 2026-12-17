@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23e5332d'/%3E%3Cpath d='M6.5 3h3v3.5H13v3H9.5V13h-3V9.5H3v-3h3.5z' fill='%23fff'/%3E%3C/svg%3E" />
+    <title>Bhopal Green Corridor — Ambulance Command</title>
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <aside id="hud">
+      <header>
+        <div class="badge">108</div>
+        <div>
+          <h1>Bhopal Green Corridor</h1>
+          <p>Ambulance dispatch · live traffic</p>
+        </div>
+      </header>
+
+      <section>
+        <label for="pickup">Pickup zone</label>
+        <select id="pickup"></select>
+        <label for="hospital">Destination hospital</label>
+        <select id="hospital"></select>
+        <button id="dispatch" type="button">Dispatch ambulance</button>
+        <button id="emergency" type="button" aria-pressed="false">Emergency mode: OFF</button>
+        <label class="check"><input type="checkbox" id="sound" checked /> Siren sound</label>
+        <label class="check"><input type="checkbox" id="smart" /> Smart congestion routing</label>
+        <div class="detour" id="detour" hidden></div>
+      </section>
+
+      <section id="status">
+        <div class="state" id="state">Standing by</div>
+        <div class="route" id="route"></div>
+        <div class="stats">
+          <div><span id="speed">0</span><small>km/h</small></div>
+          <div><span id="remaining">–</span><small>to go</small></div>
+          <div><span id="eta">–</span><small>ETA</small></div>
+          <div><span id="elapsed">0:00</span><small>elapsed</small></div>
+        </div>
+        <div class="stats kpis">
+          <div><span id="kDelay">0 s</span><small>queue delay</small></div>
+          <div><span id="kJunctions">0/0</span><small>junctions cleared</small></div>
+          <div><span id="kSaved">0:00</span><small>est. time saved</small></div>
+        </div>
+        <div class="next" id="next"></div>
+        <div class="emg" id="emg" hidden>
+          <div class="emg-title">Emergency priority active</div>
+          <div class="emg-stats">
+            <div><span id="cleared">0</span><small>vehicles cleared</small></div>
+            <div><span id="overtaken">0</span><small>overtaken</small></div>
+            <div><span id="held">0</span><small>signals held</small></div>
+          </div>
+        </div>
+        <h2 class="sub">Signals ahead on route</h2>
+        <ul id="routeSignals"></ul>
+      </section>
+
+      <section>
+        <h2>Junction congestion <small>queued vehicles · click a row to inspect</small></h2>
+        <ul id="junctions"></ul>
+      </section>
+    </aside>
+
+    <nav id="cams">
+      <button type="button" data-cam="overview" class="on"><kbd>1</kbd> Command Overview</button>
+      <button type="button" data-cam="follow"><kbd>2</kbd> Ambulance Follow</button>
+      <button type="button" data-cam="junction"><kbd>3</kbd> Next-Junction Preview</button>
+    </nav>
+
+    <button id="returnView" type="button" hidden>← Return to Auto View</button>
+
+    <div id="alerts" aria-live="polite">
+      <div class="alert sos" id="sosAlert" hidden>
+        <div class="alert-text"><b>Operator alert</b><span id="sosText"></span></div>
+        <button type="button" id="sosApprove">Approve &amp; Clear Junction</button>
+        <button type="button" id="sosDismiss" class="ghost" aria-label="Dismiss">✕</button>
+      </div>
+      <div class="alert ok" id="okAlert" hidden></div>
+      <div class="alert hospital" id="hospitalAlert" hidden></div>
+    </div>
+
+    <aside id="driver">
+      <button id="driverToggle" type="button" aria-expanded="true">
+        <span>108 Driver Cab View</span><span class="caret">▾</span>
+      </button>
+      <div id="driverBody">
+        <div class="drv-status idle" id="drvStatus">STANDING BY</div>
+        <div class="drv-primary" id="drvPrimary"></div>
+        <div class="drv-secondary" id="drvSecondary"></div>
+        <div class="drv-eta"><span>ETA to <b id="drvHospital"></b></span><b id="drvEta">–</b></div>
+        <button id="sos" type="button">Request Signal Clear (SOS)</button>
+      </div>
+    </aside>
+
+    <div id="mission" hidden>
+      <div class="card" role="dialog" aria-labelledby="missionTitle">
+        <h2 id="missionTitle">Mission complete</h2>
+        <p id="missionRoute"></p>
+        <div class="mission-grid">
+          <div><span id="mTotal"></span><small>total time</small></div>
+          <div><span id="mDelay"></span><small>delay in queues</small></div>
+          <div><span id="mSaved"></span><small>est. time saved</small></div>
+          <div><span id="mJunctions"></span><small>junctions cleared</small></div>
+        </div>
+        <button id="missionNext" type="button">Dispatch Next Mission</button>
+        <button id="missionClose" type="button" class="ghost">Close</button>
+      </div>
+    </div>
+
+    <aside id="signals">
+      <h2>Manual signal control</h2>
+      <select id="sigJunction" aria-label="Junction"></select>
+      <div class="mode" id="sigMode"></div>
+      <ul id="sigApproaches"></ul>
+      <button id="sigAuto" type="button">Return to automatic cycle</button>
+    </aside>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
